@@ -389,6 +389,14 @@ img { max-width: 100%; height: auto; }
   content: ''; position: absolute; left: 0; top: 16px;
   width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
 }
+.join-prereq {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2); border-radius: 6px;
+  padding: 16px 20px; margin-bottom: 32px;
+  font-size: 15px; color: var(--text-secondary); line-height: 1.7;
+}
+.join-prereq strong { color: var(--accent-2); font-weight: 600; }
+.join-prereq a { text-decoration: underline; text-underline-offset: 3px; }
 .join-contact {
   background: var(--card-bg); border: 1px solid var(--border);
   border-radius: 8px; padding: 28px 32px; margin-top: 32px;
