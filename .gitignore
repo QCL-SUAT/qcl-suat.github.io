@@ -10,3 +10,4 @@ node_modules/
 scripts/credentials.conf
 .staticrypt.json
 encrypted/
+.tmp-enc/
