@@ -1,22 +1,21 @@
-<!DOCTYPE html>
+{% include lang-context.html %}<!DOCTYPE html>
 <html lang="{% if page.lang == 'en' %}en{% else %}zh-CN{% endif %}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a1024">
-  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="theme-color" id="theme-color-meta" content="#0a1024">
+  {% include head-seo.html %}
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/favicon-192x192.png' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <script>if(localStorage.getItem('qcl-theme')==='light')document.documentElement.setAttribute('data-theme','light');</script>
-  {% seo %}
+  <script>try{if(localStorage.getItem('qcl-theme')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.getElementById('theme-color-meta');if(m)m.setAttribute('content','#ffffff');}}catch(e){}</script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link">{{ t.a11y.skip_to_content | escape }}</a>
   {% include nav.html %}
   <main id="main-content">{{ content }}</main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
 </html>

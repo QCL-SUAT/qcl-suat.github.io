@@ -30,12 +30,8 @@
   --tag-color: #ecc879;    /* 对 tag-bg 9.98:1 */
   --tag-border: #5c4514;
   --code-bg: #182450;
-  --input-bg: #0b1230;
   --avatar-bg: #182450;
   --avatar-border: #32427a;
-  --error-bg: #1a1014;
-  --error-border: #3a1a2a;
-  --error-color: #e06060;
   --dropdown-shadow: rgba(0, 0, 12, 0.5);
   --card-lift-shadow: 0 10px 28px rgba(4, 8, 24, 0.45);
   --hero-overlay-top: rgba(16, 24, 58, 0.42);
@@ -67,12 +63,8 @@
   --tag-color: #7a5800;        /* 5.64:1 on tag-bg */
   --tag-border: #e6d3a0;
   --code-bg: #eef1fa;
-  --input-bg: #f5f7fc;
   --avatar-bg: #e8edf9;
   --avatar-border: #c9d5ee;
-  --error-bg: #fef2f2;
-  --error-border: #fca5a5;
-  --error-color: #dc2626;
   --dropdown-shadow: rgba(0,0,0,0.1);
   --card-lift-shadow: 0 10px 28px rgba(30, 40, 90, 0.12);
   --hero-overlay-top: rgba(18, 28, 72, 0.32);
@@ -87,7 +79,7 @@ body, .nav, .news-item, .research-card, .team-card, .paper-item,
 
 /* ===== Reset & Base ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   background: var(--bg);
   background-image: var(--bg-image);
@@ -113,6 +105,8 @@ main { flex: 1 0 auto; }
 .skip-link:focus { top: 0; }
 a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
 a:hover { color: var(--accent-hover); }
+/* 键盘导航时的焦点描边，颜色跟随主题；鼠标点击不触发 */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 ::selection { background: var(--accent-2); color: var(--on-accent-2); }
 
@@ -301,6 +295,10 @@ img { max-width: 100%; height: auto; }
 .research-icon { font-size: 32px; }
 .research-detail-title { font-size: 30px; font-weight: 700; color: var(--heading); }
 .research-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 32px; max-width: 800px; }
+/* 全局 reset 把 p、ul 的内外边距清零了，这里补回正文间距，与新闻正文 .post-content 保持一致 */
+.research-desc p { margin-bottom: 16px; }
+.research-desc ul, .research-desc ol { margin: 16px 0; padding-left: 24px; }
+.research-desc li { margin-bottom: 8px; }
 .research-img {
   width: 100%; max-height: 300px; object-fit: cover;
   border-radius: 8px; margin-bottom: 32px; border: 1px solid var(--border);
@@ -432,8 +430,9 @@ img { max-width: 100%; height: auto; }
 .post-content h2 { font-size: 22px; color: var(--heading); margin: 28px 0 16px; }
 .post-content h3 { font-size: 18px; color: var(--heading); margin: 24px 0 12px; }
 .post-content p { margin-bottom: 16px; }
-/* 中文正文段首行缩进两字符；:lang(zh) 按 BCP47 前缀匹配 zh-CN，英文页 lang="en" 不受影响 */
-.post-content p:lang(zh), .research-desc:lang(zh), .join-contact p:lang(zh) { text-indent: 2em; }
+/* 中文正文段首行缩进两字符；:lang(zh) 按 BCP47 前缀匹配 zh-CN，英文页 lang="en" 不受影响。
+   选择器必须落在 p 上：text-indent 会被子元素继承，写在 .research-desc 上会让列表项的首行也缩进。 */
+.post-content p:lang(zh), .research-desc p:lang(zh), .join-contact p:lang(zh) { text-indent: 2em; }
 .post-content ul, .post-content ol { margin: 16px 0; padding-left: 24px; }
 .post-content li { margin-bottom: 8px; }
 .post-content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; }
@@ -453,7 +452,7 @@ img { max-width: 100%; height: auto; }
 /* 中等宽度：收紧导航。英文站的全称副标题（45 字符 × 15px + 2px 字距）实测约 450px，
    足以把菜单项挤到第二行，故三处同时收：导航内边距、Logo 尺寸与字距、菜单项字号内距。
    副标题在 hero、页脚与站点标题里都有，再窄一档时隐藏它只影响导航条本身。
-   768px 及以下另走汉堡菜单分支（见下一段）。 */
+   720px 及以下另走汉堡菜单分支（见下一段）。 */
 @media (max-width: 1600px) and (min-width: 769px) {
   .nav { padding: 0 28px; }
   .nav-logo { font-size: 30px; letter-spacing: 3px; }
@@ -475,9 +474,12 @@ img { max-width: 100%; height: auto; }
   .nav-links.open { display: flex; }
   .nav-item > a { padding: 12px 24px; }
   .nav-dropdown { position: static; border: none; box-shadow: none; padding-left: 24px; display: none; }
+  .nav-item:hover .nav-dropdown,
+  .nav-item:focus-within .nav-dropdown { display: none; }
   .nav-item.open .nav-dropdown { display: block; }
   .menu-toggle { display: block; }
-  .lang-toggle { margin: 8px 24px; display: inline-block; }
+  .lang-toggle { margin: 8px 24px 4px; display: inline-block; }
+  .theme-toggle { margin: 4px 24px 8px; }
 }
 @media (min-width: 721px) and (max-width: 768px) {
   .nav { padding: 0 14px; height: 64px; }
@@ -488,6 +490,7 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (max-width: 768px) {
+  html { scroll-padding-top: 80px; }
   /* 页脚内边距随正文一起收窄；原来沿用桌面的 56px，窄屏下页脚比正文还窄 */
   .footer { padding: 32px 20px; }
 
@@ -503,8 +506,7 @@ img { max-width: 100%; height: auto; }
   .team-grid { grid-template-columns: 1fr; }
   .page-title { font-size: 28px; }
   .section-title { font-size: 22px; }
-
-  .login-box { width: 90%; padding: 32px 24px; }}
+}
 
 /* 平板竖屏（601–768）卡片排两列：上面那条把网格压成单列，
    728px 宽的单列卡片配居中短文本会显得很空。放在其后以覆盖。 */

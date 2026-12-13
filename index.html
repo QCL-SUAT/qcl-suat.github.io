@@ -1,29 +1,6 @@
 ---
 layout: default
 title: "首页"
+description: "深圳理工大学超导量子计算实验室（QCL），聚焦超导量子器件、量子调控方案、测控系统与软件及量子基础与应用研究。"
 ---
-{% assign t = site.data.i18n[page.lang] %}
-
-{% include hero.html %}
-
-<div class="container">
-  <!-- Latest News -->
-  <div class="section">
-    <h2 class="section-title">{{ t.section.latest_news }}</h2>
-    <div class="news-list">
-      {% for post in site.posts limit:1 %}
-      {% include news-card.html level="h3" %}
-      {% endfor %}
-    </div>
-  </div>
-
-  <!-- Research Directions -->
-  <div class="section">
-    <h2 class="section-title">{{ t.section.research }}</h2>
-    <div class="research-grid">
-      {% for item in site.data.research %}
-      {% include research-card.html level="h3" %}
-      {% endfor %}
-    </div>
-  </div>
-</div>
+{% include pages/home.html %}

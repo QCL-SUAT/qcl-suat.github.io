@@ -1,0 +1,21 @@
+{%- comment -%}
+sitemap.xml 的单条目，由 sitemap.xml 分别对栏目页、新闻帖、研究方向详情各循环一次。
+跳过不该入表的页面（front matter 标了 sitemap: false 的组内资源页、没有 layout 的
+sitemap.xml 与 robots.txt 自身、404）；每个地址只按中文版列一次，中英互链由 xhtml:link 给出，
+算法与导航栏语言按钮同出 lang-context.html。
+{%- endcomment -%}
+{%- assign skip_entry = false -%}
+{%- if sitemap_item.sitemap == false or sitemap_item.layout == nil or sitemap_item.url == "/404.html" -%}
+  {%- assign skip_entry = true -%}
+{%- endif -%}
+{%- unless skip_entry -%}
+  {%- include lang-context.html item=sitemap_item -%}
+  {%- if has_bilingual and sitemap_item.url == zh_url %}
+  <url>
+    <loc>{{ zh_url | absolute_url | escape }}</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ zh_url | absolute_url | escape }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en_url | absolute_url | escape }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ zh_url | absolute_url | escape }}"/>
+  </url>
+  {%- endif -%}
+{%- endunless -%}

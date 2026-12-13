@@ -1,3 +1,8 @@
+# 界面文案（中文）。与 en.yml 的键集合必须完全一致，由 scripts/check-site.py 把关。
+site:
+  name: "QCL — 超导量子计算实验室"
+  description: "深圳理工大学超导量子计算实验室（QCL）官方网站：研究方向、发表论文、团队成员、新闻动态与加入我们。"
+
 nav:
   home: "首页"
   research: "研究方向"
@@ -9,11 +14,14 @@ nav:
   lang_toggle: "EN"
   lang_toggle_url: "/en/"
 
-research_sub:
-  superconducting-qubit: "超导量子器件"
-  quantum-control: "量子调控方案"
-  control-systems-software: "测控系统与软件"
-  quantum-foundations: "量子基础与应用"
+# 读屏软件用的标签
+a11y:
+  skip_to_content: "跳到正文"
+  primary_nav: "主导航"
+  menu: "菜单"
+  to_light_theme: "切换到亮色主题"
+  to_dark_theme: "切换到暗色主题"
+  switch_lang: "Switch to English"
 
 team_sub:
   faculty: "教师"
@@ -34,42 +42,28 @@ section:
   latest_news: "最新动态"
   research: "研究方向"
   publications: "发表论文"
-  team: "团队成员"
   funding: "资助基金"
   pi_label: "负责人"
+  pi_colon: "："
   read_more: "阅读全文 →"
   related_papers: "相关论文"
   back_to_news: "← 返回新闻列表"
   back_to_research: "← 返回研究方向"
 
+# 标题取值；tier.key 对应 _data/join.yml 里的 key
 join_page:
   title: "加入我们"
   subtitle: "欢迎对量子计算感兴趣的同学加入 QCL"
   postdoc: "博士后 / 科研助理教授"
-  undergrad: "本科实习生"
-  master: "硕士研究生"
   phd: "博士研究生"
+  master: "硕士研究生"
+  undergrad: "本科实习生"
   background: "背景要求"
   open_topics: "开放课题"
-  benefits: "待遇与支持"
   contact: "联系方式"
-  apply_process: "申请流程"
-
-resources_page:
-  title: "组内资源"
-  subtitle: "请使用实验室账号登录"
-  username: "用户名"
-  username_placeholder: "请输入用户名"
-  password: "密码"
-  password_placeholder: "请输入密码"
-  login: "登 录"
-  error: "用户名或密码错误，请重试。"
-  note: "仅限实验室成员访问"
 
 footer:
   copyright: "© 2026 QCL — 超导量子计算实验室"
   university: "深圳理工大学"
   center: "量子技术研究中心"
   cme: "算力微电子学院"
-  page_views: "本页浏览"
-  site_views: "全站浏览"

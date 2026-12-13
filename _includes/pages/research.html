@@ -1,0 +1,28 @@
+{% include lang-context.html %}
+
+<div class="container">
+  <h1 class="page-title">{{ t.section.research | escape }}</h1>
+
+  <div class="research-grid">
+    {% for item in site.data.research %}
+    {% include research-card.html level="h2" %}
+    {% endfor %}
+  </div>
+
+  <!-- Funding -->
+  <div class="section">
+    <h2 class="section-title">{{ t.section.funding | escape }}</h2>
+    <div class="funding-list">
+      {% for grant in site.data.funding %}
+      <div class="funding-item">
+        <div class="funding-head">
+          <span class="funding-badge">{% if page.lang == "en" and grant.agency_en %}{{ grant.agency_en | escape }}{% else %}{{ grant.agency | escape }}{% endif %} · {% if page.lang == "en" and grant.type_en %}{{ grant.type_en | escape }}{% else %}{{ grant.type | escape }}{% endif %}</span>
+          <span class="funding-number">{{ grant.number | escape }}</span>
+        </div>
+        <h3 class="funding-title">{% if page.lang == "en" and grant.title_en %}{{ grant.title_en | escape }}{% else %}{{ grant.title | escape }}{% endif %}</h3>
+        <p class="funding-meta">{% if grant.pi %}{{ t.section.pi_label | escape }}{{ t.section.pi_colon }}{% if page.lang == "en" and grant.pi_en %}{{ grant.pi_en | escape }}{% else %}{{ grant.pi | escape }}{% endif %}<span class="funding-sep">|</span>{% endif %}{% if page.lang == "en" and grant.duration_en %}{{ grant.duration_en | escape }}{% else %}{{ grant.duration | escape }}{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

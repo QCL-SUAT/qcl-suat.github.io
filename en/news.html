@@ -1,17 +1,8 @@
 ---
 layout: default
 title: "News"
+description: "Latest lab news, research preprints, open-source releases, grant announcements, and recruiting updates from QCL at SUAT."
 lang: "en"
 permalink: /en/news/
 ---
-{% assign t = site.data.i18n[page.lang] %}
-
-<div class="container">
-  <h1 class="page-title">{{ t.nav.news }}</h1>
-
-  <div class="news-list">
-    {% for post in site.posts %}
-    {% include news-card.html level="h2" %}
-    {% endfor %}
-  </div>
-</div>
+{% include pages/news.html %}

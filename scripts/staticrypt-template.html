@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html class="staticrypt-html">
+<html lang="zh-CN" class="staticrypt-html">
     <head>
         <meta charset="utf-8" />
         <title>/*[|template_title|]*/0</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- 登录页不进搜索引擎；该页也不在 sitemap.xml 里，robots.txt 另有 Disallow -->
+        <meta name="robots" content="noindex" />
         <meta http-equiv="cache-control" content="max-age=0" />
         <meta http-equiv="cache-control" content="no-cache" />
         <meta http-equiv="expires" content="0" />
@@ -20,7 +22,11 @@
             }
             .staticrypt-box {
                 background: #111b3a; border: 1px solid #24345e;
-                border-radius: 12px; padding: 48px 44px; width: 400px; text-align: center;
+                border-radius: 12px; padding: 48px 44px;
+                width: min(400px, calc(100vw - 32px)); text-align: center;
+            }
+            @media (max-width: 440px) {
+                .staticrypt-box { padding: 32px 24px; }
             }
             .staticrypt-icon { font-size: 48px; margin-bottom: 20px; }
             .staticrypt-title { font-size: 24px; font-weight: 700; color: #f5cf74; margin-bottom: 8px; }
@@ -83,12 +89,12 @@
 
                 <form id="staticrypt-form" action="#" method="post">
                     <div class="staticrypt-group">
-                        <label class="staticrypt-label">用户名</label>
+                        <label class="staticrypt-label" for="staticrypt-username">用户名</label>
                         <input type="text" class="staticrypt-input" id="staticrypt-username"
                                placeholder="请输入用户名" autocomplete="username" />
                     </div>
                     <div class="staticrypt-group">
-                        <label class="staticrypt-label">密码</label>
+                        <label class="staticrypt-label" for="staticrypt-password">密码</label>
                         <input type="password" class="staticrypt-input" id="staticrypt-password"
                                placeholder="/*[|template_placeholder|]*/0" autocomplete="current-password" />
                     </div>
@@ -101,7 +107,7 @@
                     <input type="submit" class="staticrypt-btn" value="/*[|template_button|]*/0" />
                 </form>
 
-                <div class="staticrypt-error" id="staticrypt-error">/*[|template_error|]*/0</div>
+                <div class="staticrypt-error" id="staticrypt-error" role="alert">/*[|template_error|]*/0</div>
                 <p class="staticrypt-note">仅限实验室成员访问</p>
             </div>
         </div>

@@ -1,21 +1,21 @@
 ---
 layout: default
 ---
-{% assign t = site.data.i18n[page.lang] %}
-{% if page.lang == "en" %}{% assign lp = "/en" %}{% else %}{% assign lp = "" %}{% endif %}
-
+{% include lang-context.html %}
+{% assign page_heading = page.title %}
 <div class="container">
-  <a href="{{ lp }}/research/" class="back-link">{{ t.section.back_to_research }}</a>
+  <a href="{{ lp }}/research/" class="back-link">{{ t.section.back_to_research | escape }}</a>
 
   <div class="research-header">
-    <span class="research-icon">{{ page.icon }}</span>
-    <h1 class="research-detail-title">{% if page.lang == "en" and page.title_en %}{{ page.title_en }}{% else %}{{ page.title }}{% endif %}</h1>
+    <span class="research-icon" aria-hidden="true">{{ page.icon }}</span>
+    <h1 class="research-detail-title">{{ page_heading | escape }}</h1>
   </div>
 
+  {% comment %}配图在首屏内，是页面的主视觉元素，故不走延迟加载（loading="lazy" 会推迟它的请求）{% endcomment %}
   {% if page.image %}
   <picture>
-    <source srcset="{{ page.image | append: '.webp' | relative_url }}" type="image/webp">
-    <img src="{{ page.image | append: '.jpg' | relative_url }}" alt="{{ page.title }}" class="research-img" loading="lazy">
+    <source srcset="{{ page.image | replace: ".jpg", ".webp" | relative_url }}" type="image/webp">
+    <img src="{{ page.image | relative_url }}" alt="{{ page_heading | escape }}" class="research-img" width="800" height="436" decoding="async" fetchpriority="high">
   </picture>
   {% endif %}
 
@@ -26,7 +26,7 @@ layout: default
   {% assign papers = site.data.publications | where: "category", page.category_id %}
   {% if papers.size > 0 %}
   <div class="section">
-    <h2 class="papers-heading">{{ t.section.related_papers }}</h2>
+    <h2 class="papers-heading">{{ t.section.related_papers | escape }}</h2>
     <div class="paper-list">
       {% for paper in papers %}
       {% include paper-item.html %}

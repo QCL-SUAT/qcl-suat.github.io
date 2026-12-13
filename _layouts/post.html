@@ -1,20 +1,19 @@
 ---
 layout: default
 ---
-{% assign t = site.data.i18n[page.lang] %}
-{% if page.lang == "en" %}{% assign lp = "/en" %}{% else %}{% assign lp = "" %}{% endif %}
-
+{% include lang-context.html %}
 <div class="container">
-  <a href="{{ lp }}/news/" class="back-link">{{ t.section.back_to_news }}</a>
+  <a href="{{ lp }}/news/" class="back-link">{{ t.section.back_to_news | escape }}</a>
   <article>
     <header class="post-header">
-      <h1 class="post-title">{% if page.lang == "en" and page.title_en %}{{ page.title_en }}{% else %}{{ page.title }}{% endif %}</h1>
+      <h1 class="post-title">{{ page.title | escape }}</h1>
       <div class="post-meta">
-        {{ page.date | date: "%Y-%m-%d" }}
-        {% if page.tag %} · <span class="post-tag">{% if page.lang == "en" and page.tag_en %}{{ page.tag_en }}{% else %}{{ page.tag }}{% endif %}</span>{% endif %}
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        {% if page.tag %} · <span class="post-tag">{{ page.tag | escape }}</span>{% endif %}
       </div>
     </header>
     <div class="post-content">
+      {% comment %}英文帖子是 en/news/ 下的独立镜像页，自带正文；body_en 分支只为"英文页内嵌英文正文"的写法保留{% endcomment %}
       {% if page.lang == "en" and page.body_en %}{{ page.body_en | markdownify }}{% else %}{{ content }}{% endif %}
     </div>
   </article>

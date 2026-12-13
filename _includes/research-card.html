@@ -1,18 +1,20 @@
-{% if page.lang == "en" %}{% assign lp = "/en" %}{% else %}{% assign lp = "" %}{% endif %}
+{% include lang-context.html %}
 {% comment %}标题级别由调用方给：研究方向列表页在 h1 下用 level="h2"，首页在 h2 区块下用 level="h3"{% endcomment %}
 {% assign card_h = include.level | default: "h3" %}
+{% if page.lang == "en" %}{% assign card_title = item.title_en %}{% assign card_summary = item.summary_en %}{% else %}{% assign card_title = item.title %}{% assign card_summary = item.summary %}{% endif %}
 
 <a href="{{ lp }}/research/{{ item.id }}/" class="research-card">
   {% if item.image %}
+  {% assign webp_img = item.image | replace: ".jpg", ".webp" %}
   <div class="research-card-img">
     <picture>
-      <source srcset="{{ item.image | append: '.webp' | relative_url }}" type="image/webp">
-      <img src="{{ item.image | append: '.jpg' | relative_url }}" alt="{% if page.lang == 'en' %}{{ item.title_en }}{% else %}{{ item.title }}{% endif %}" loading="lazy">
+      <source srcset="{{ webp_img | relative_url }}" type="image/webp">
+      <img src="{{ item.image | relative_url }}" alt="{{ card_title | escape }}" width="800" height="436" loading="lazy" decoding="async">
     </picture>
   </div>
   {% endif %}
   <div class="research-card-body">
-    <{{ card_h }}>{% if page.lang == "en" %}{{ item.title_en }}{% else %}{{ item.title }}{% endif %}</{{ card_h }}>
-    <p>{% if page.lang == "en" %}{{ item.summary_en }}{% else %}{{ item.summary }}{% endif %}</p>
+    <{{ card_h }}>{{ card_title | escape }}</{{ card_h }}>
+    <p>{{ card_summary | escape }}</p>
   </div>
 </a>

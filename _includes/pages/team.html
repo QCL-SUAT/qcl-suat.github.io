@@ -1,0 +1,33 @@
+{% include lang-context.html %}
+
+<div class="container">
+  <h1 class="page-title">{{ t.nav.team | escape }}</h1>
+
+  {% for g in site.team_groups %}
+    {% assign members = site.data.team | where: "category", g.key %}
+    {% if members.size > 0 %}
+  <div class="team-section" id="{{ g.anchor }}">
+    <h2 class="team-section-title">{{ t.team_sub[g.key] | escape }}</h2>
+    {% if g.layout == "list" %}
+    <div class="alumni-list">
+      {% for member in members %}
+      <div class="alumni-item">
+        <div>
+          <span class="alumni-name">{% if page.lang == "en" %}{{ member.name_en | escape }}{% else %}{{ member.name | escape }}{% endif %}</span>
+          <span class="alumni-role">{% if page.lang == "en" %}{{ member.role_en | escape }}{% else %}{{ member.role | escape }}{% endif %}</span>
+        </div>
+        <span class="alumni-destination">{% if page.lang == "en" %}{{ member.destination_en | escape }}{% else %}{{ member.destination | escape }}{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="team-grid">
+      {% for member in members %}
+      {% include team-card.html %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+    {% endif %}
+  {% endfor %}
+</div>

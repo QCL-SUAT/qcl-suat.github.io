@@ -1,0 +1,65 @@
+{% comment %}
+招聘页正文，中英两个入口文件（join.html 与 en/join.html）共用本模板。
+层级化的内容（要求、课题、亮点）读 _data/join.yml，中英字段并列在同一条目里，改一处即两处同步；
+两段带链接的说明文字按语言分支写在下面，中英相邻，便于对照修改。
+{% endcomment %}
+{% include lang-context.html %}
+<div class="container">
+  <h1 class="page-title">{{ t.join_page.title | escape }}</h1>
+  <p class="page-subtitle">{{ t.join_page.subtitle | escape }}</p>
+
+  {% if page.lang == "en" %}
+  <p class="join-prereq"><strong>Note to first- and second-year undergraduates:</strong> Before contacting us, please work through the entire <a href="https://asipahigil.github.io/superconducting-quantum-circuits/" target="_blank" rel="noopener noreferrer">Superconducting Quantum Circuits</a> course taught by Professor Alp Sipahigil at UC Berkeley. Beyond the theory, please also study <a href="https://qiskit-community.github.io/qiskit-metal/" target="_blank" rel="noopener noreferrer">Qiskit Metal</a> in depth.</p>
+  {% else %}
+  <p class="join-prereq"><strong>低年级同学请注意：</strong>在联系我们之前，请先完整学完加州大学伯克利分校 Alp Sipahigil 教授的《<a href="https://asipahigil.github.io/superconducting-quantum-circuits/" target="_blank" rel="noopener noreferrer">Superconducting Quantum Circuits</a>》课程；理论之外，还请完成对 <a href="https://qiskit-community.github.io/qiskit-metal/" target="_blank" rel="noopener noreferrer">Qiskit Metal</a> 的深入学习。</p>
+  {% endif %}
+
+  {% for tier in site.data.join %}
+  <div class="join-tier">
+    <h2 class="join-tier-title">{{ t.join_page[tier.key] | escape }}</h2>
+
+    {% assign tier_highlight = tier["highlight"] %}
+    {% assign tier_requirements = tier["requirements"] %}
+    {% assign tier_topics = tier["topics"] %}
+    {% if page.lang == "en" %}
+      {% assign tier_highlight = tier["highlight_en"] %}
+      {% assign tier_requirements = tier["requirements_en"] %}
+      {% assign tier_topics = tier["topics_en"] %}
+    {% endif %}
+
+    {% if tier_highlight %}
+    <p class="join-highlight">{{ tier_highlight | escape }}</p>
+    {% endif %}
+
+    <h3 class="join-subtitle">{{ t.join_page.background | escape }}</h3>
+    <ul class="join-list">
+      {% for item in tier_requirements %}
+      <li>{{ item | escape }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="join-subtitle">{{ t.join_page.open_topics | escape }}</h3>
+    <ul class="join-list">
+      {% for item in tier_topics %}
+      <li>{{ item | escape }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  <!-- Contact -->
+  <div class="join-contact">
+    <h3>{{ t.join_page.contact | escape }}</h3>
+    {% if page.lang == "en" %}
+    <p>
+      To apply, please send your CV to <a href="mailto:anshuoming@suat-sz.edu.cn">anshuoming@suat-sz.edu.cn</a>
+      with the subject line "Apply to QCL — [Name] — [Degree Level]".
+    </p>
+    {% else %}
+    <p>
+      如有意向，请将简历发送至 <a href="mailto:anshuoming@suat-sz.edu.cn">anshuoming@suat-sz.edu.cn</a>，
+      邮件标题注明"申请加入 QCL — 姓名 — 学历层次"。
+    </p>
+    {% endif %}
+  </div>
+</div>

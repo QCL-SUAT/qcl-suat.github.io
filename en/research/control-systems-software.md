@@ -1,10 +1,10 @@
 ---
 layout: research-detail
-title: "Control Systems &amp; Software"
-title_en: "Control Systems &amp; Software"
+title: "Control Systems & Software"
+title_en: "Control Systems & Software"
 icon: "💻"
 category_id: "control-systems-software"
-image: "/assets/img/control-systems"
+image: "/assets/img/control-systems.jpg"
 lang: "en"
 permalink: /en/research/control-systems-software/
 ---

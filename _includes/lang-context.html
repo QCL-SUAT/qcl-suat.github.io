@@ -1,0 +1,42 @@
+{%- comment -%}
+语言上下文：当前页面的界面文案、地址前缀与中英互链地址。各模板首行引入本文件即可使用：
+  t              当前语言的界面文案（_data/i18n/<lang>.yml）
+  lp             当前语言的地址前缀：英文 "/en"，中文 ""
+  zh_url / en_url  本页中、英两个版本的站内地址；没有对应译文时为空
+  has_bilingual  中英两个版本是否都在（决定页面头写不写 hreflang）
+  toggle_url     导航栏语言按钮的落点：有译文就去译文，否则回另一种语言的首页（404 回中文首页）
+互链规则：帖子经 permalink_en / permalink_zh 互切；其余页面增删 /en 前缀；
+组内资源页只有中文、404 页没有固定语言，这两类没有译文。
+sitemap.xml 以 item=页面 调用：此时四个地址变量按该页面计算，t 与 lp 仍取当前页。
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "en" -%}{%- assign lp = "/en" -%}{%- else -%}{%- assign lp = "" -%}{%- endif -%}
+{%- assign la = include.item | default: page -%}
+{%- assign zh_url = nil -%}
+{%- assign en_url = nil -%}
+{%- assign has_bilingual = false -%}
+{%- if la.url contains "/resources" -%}
+  {%- assign toggle_url = t.nav.lang_toggle_url -%}
+{%- elsif la.url contains "404" -%}
+  {%- assign toggle_url = "/" -%}
+{%- elsif la.layout == "post" -%}
+  {%- if la.lang == "en" -%}
+    {%- assign en_url = la.url -%}
+    {%- assign toggle_url = la.permalink_zh | default: "/news/" -%}
+    {%- if la.permalink_zh -%}{%- assign zh_url = la.permalink_zh -%}{%- endif -%}
+  {%- else -%}
+    {%- assign zh_url = la.url -%}
+    {%- assign toggle_url = la.permalink_en | default: "/en/news/" -%}
+    {%- if la.permalink_en -%}{%- assign en_url = la.permalink_en -%}{%- endif -%}
+  {%- endif -%}
+{%- elsif la.lang == "en" -%}
+  {%- assign en_url = la.url -%}
+  {%- assign zh_url = la.url | remove_first: "/en" -%}
+  {%- if zh_url == "" -%}{%- assign zh_url = "/" -%}{%- endif -%}
+  {%- assign toggle_url = zh_url -%}
+{%- else -%}
+  {%- assign zh_url = la.url -%}
+  {%- assign en_url = la.url | prepend: "/en" -%}
+  {%- assign toggle_url = en_url -%}
+{%- endif -%}
+{%- if zh_url and en_url -%}{%- assign has_bilingual = true -%}{%- endif -%}

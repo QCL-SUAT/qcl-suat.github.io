@@ -1,16 +1,7 @@
 ---
 layout: default
 title: "新闻动态"
+description: "深圳理工大学超导量子计算实验室（QCL）最新动态、科研进展、论文预印本、开源发布与招生招聘信息。"
 permalink: /news/
 ---
-{% assign t = site.data.i18n[page.lang] %}
-
-<div class="container">
-  <h1 class="page-title">{{ t.nav.news }}</h1>
-
-  <div class="news-list">
-    {% for post in site.posts %}
-    {% include news-card.html level="h2" %}
-    {% endfor %}
-  </div>
-</div>
+{% include pages/news.html %}

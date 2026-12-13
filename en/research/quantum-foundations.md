@@ -1,10 +1,10 @@
 ---
 layout: research-detail
-title: "Quantum Foundations &amp; Applications"
-title_en: "Quantum Foundations &amp; Applications"
+title: "Quantum Foundations & Applications"
+title_en: "Quantum Foundations & Applications"
 icon: "🔭"
 category_id: "quantum-foundations"
-image: "/assets/img/quantum-foundations"
+image: "/assets/img/quantum-foundations.jpg"
 lang: "en"
 permalink: /en/research/quantum-foundations/
 ---

@@ -1,9 +1,9 @@
 ---
 title: "量子基础与应用"
-title_en: "Quantum Foundations &amp; Applications"
+title_en: "Quantum Foundations & Applications"
 icon: "🔭"
 category_id: "quantum-foundations"
-image: "/assets/img/quantum-foundations"
+image: "/assets/img/quantum-foundations.jpg"
 ---
 
 量子基础与应用研究关注量子计算的基础理论问题，以及它从实验室走向实际应用的路径。

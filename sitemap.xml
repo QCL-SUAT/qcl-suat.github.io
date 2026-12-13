@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- comment -%}
+对外页面的站点地图，条目规则见 _includes/sitemap-url.html。不写 lastmod：GitHub Actions
+每次部署都是全新检出，文件 mtime 等于部署时刻，写上去等于每次部署都告诉搜索引擎"全站刚改过"。
+{%- endcomment -%}
+{%- assign sitemap_pages = site.pages | sort: "url" -%}
+{%- for sitemap_item in sitemap_pages -%}{%- include sitemap-url.html item=sitemap_item -%}{%- endfor -%}
+{%- for sitemap_item in site.posts -%}{%- include sitemap-url.html item=sitemap_item -%}{%- endfor -%}
+{%- for sitemap_item in site.research -%}{%- include sitemap-url.html item=sitemap_item -%}{%- endfor %}
+</urlset>

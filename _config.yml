@@ -5,11 +5,9 @@ baseurl: ""
 timezone: Asia/Shanghai
 markdown: kramdown
 
-collections:
-  research:
-    output: true
-    permalink: /research/:slug/
-
+# 不依赖任何 Jekyll 插件：页面头元数据由 _includes/head-seo.html 生成，
+# sitemap.xml 与 robots.txt 是仓库根目录下的普通页面（双语 hreflang 在 sitemap 里一并给出）。
+# 页面上默认的分享图；研究方向页在自己的 front matter 里换成配图。
 defaults:
   - scope:
       path: ""
@@ -26,9 +24,27 @@ defaults:
       layout: "research-detail"
       lang: "zh"
 
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
+collections:
+  research:
+    output: true
+    permalink: /research/:slug/
+
+# 团队页的分组顺序、锚点与展示形式。team.html 的分区与导航栏"团队成员"下拉菜单都读这一份，
+# 新增分组只改这里和 _data/i18n 的 team_sub，不必同步改两处模板。layout 缺省为卡片网格。
+team_groups:
+  - key: faculty
+    anchor: faculty
+  - key: postdoc_ra
+    anchor: postdoc-ra
+  - key: phd
+    anchor: phd
+  - key: master
+    anchor: master
+  - key: undergrad
+    anchor: undergrad
+  - key: alumni
+    anchor: alumni
+    layout: list
 
 exclude:
   - Gemfile
@@ -42,3 +58,5 @@ exclude:
   - .github
   - package.json
   - package-lock.json
+  - "*.code-workspace"
+  - .tmp-enc

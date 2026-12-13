@@ -116,9 +116,15 @@ for (const cred of credentials) {
 }
 
 // 将 userKeys 注入加密后的 HTML
+const placeholder = '"__USER_KEYS_PLACEHOLDER__"';
 let html = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');
-html = html.replace('"__USER_KEYS_PLACEHOLDER__"', JSON.stringify(userKeysMap));
-fs.writeFileSync(INPUT, html);
+if (!html.includes(placeholder)) {
+    console.error('错误：加密模板中未找到密钥占位符');
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    process.exit(1);
+}
+html = html.replace(placeholder, JSON.stringify(userKeysMap));
+fs.writeFileSync(INPUT, html, 'utf8');
 
 // 清理
 fs.rmSync(tmpDir, { recursive: true, force: true });

@@ -4,7 +4,7 @@ title: "Superconducting Quantum Devices"
 title_en: "Superconducting Quantum Devices"
 icon: "⚛️"
 category_id: "superconducting-qubit"
-image: "/assets/img/research-bg"
+image: "/assets/img/research-bg.jpg"
 lang: "en"
 permalink: /en/research/superconducting-qubit/
 ---

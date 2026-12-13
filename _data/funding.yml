@@ -1,5 +1,5 @@
 # 资助基金 / Funding
-# 新增条目：复制一条 "- agency: ... 到 duration: ..."，中文字段 + _en 后缀英文字段
+# 新增条目：复制一条 "- agency: ... 到 duration_en: ..."，中文字段 + _en 后缀英文字段
 # 条目不写 pi / pi_en（实验室口径，不突出个人）；确需显示时补上这两个字段即会自动显示
 - agency: "广东省教育厅"
   agency_en: "Department of Education of Guangdong Province"
@@ -18,3 +18,4 @@
   title: "基于暗态保护的无参量放大超导量子比特高保真读出"
   title_en: "Dark-State-Protected High-Fidelity Readout of Superconducting Qubits without Parametric Amplification"
   duration: "2027.01–2030.12"
+  duration_en: "2027.01–2030.12"

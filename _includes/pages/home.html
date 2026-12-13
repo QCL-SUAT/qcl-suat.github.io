@@ -1,0 +1,25 @@
+{% include lang-context.html %}
+
+{% include hero.html %}
+
+<div class="container">
+  <!-- Latest News -->
+  <div class="section">
+    <h2 class="section-title">{{ t.section.latest_news | escape }}</h2>
+    <div class="news-list">
+      {% for post in site.posts limit:1 %}
+      {% include news-card.html level="h3" %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Research Directions -->
+  <div class="section">
+    <h2 class="section-title">{{ t.section.research | escape }}</h2>
+    <div class="research-grid">
+      {% for item in site.data.research %}
+      {% include research-card.html level="h3" %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

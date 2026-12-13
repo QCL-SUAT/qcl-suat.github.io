@@ -1,0 +1,73 @@
+# 招聘层级数据 / Recruiting Tiers
+# 供 _includes/pages/join.html 渲染中文 /join/ 与英文 /en/join/
+- key: postdoc
+  highlight: "实验室提供稳定的科研条件与充分的自主空间，支持独立开展研究"
+  highlight_en: "The lab offers stable research conditions and ample room to pursue independent research"
+  requirements:
+    - "物理学、电子工程、计算机科学或相关专业博士学位"
+    - "在量子计算、超导器件、量子控制或相关领域有扎实的研究基础"
+    - "以第一作者发表过高水平学术论文"
+  requirements_en:
+    - "PhD in Physics, Electrical Engineering, Computer Science, or related fields"
+    - "Solid research foundation in quantum computing, superconducting devices, quantum control, or related areas"
+    - "First-authored publications in high-impact journals"
+  topics:
+    - "超导量子比特设计与优化"
+    - "量子测控系统与软件平台开发"
+    - "超导芯片微纳加工工艺研究"
+  topics_en:
+    - "Superconducting qubit design and optimization"
+    - "Quantum control system and software platform development"
+    - "Superconducting chip micro-nano fabrication process research"
+
+- key: phd
+  requirements:
+    - "物理、电子工程、计算机等相关专业硕士学位"
+    - "具备量子力学或固态物理基础"
+    - "有科研经验者优先"
+  requirements_en:
+    - "Master's degree in Physics, Electrical Engineering, Computer Science, or related fields"
+    - "Background in quantum mechanics or solid-state physics"
+    - "Research experience preferred"
+  topics:
+    - "新型超导量子比特架构设计与优化"
+    - "多比特量子处理器的标定与控制"
+  topics_en:
+    - "Novel superconducting qubit architecture design and optimization"
+    - "Calibration and control of multi-qubit quantum processors"
+
+- key: master
+  requirements:
+    - "物理、电子工程、计算机等相关专业本科学位"
+    - "具备基本的编程能力（Python、Rust、C++）"
+    - "对量子计算有浓厚兴趣"
+  requirements_en:
+    - "Bachelor's degree in Physics, Electrical Engineering, Computer Science, or related fields"
+    - "Basic programming skills (Python, Rust, C++)"
+    - "Strong interest in quantum computing"
+  topics:
+    - "量子比特测控系统的软硬件开发"
+    - "量子线路编译与优化算法"
+    - "超导量子芯片的仿真与设计"
+  topics_en:
+    - "Hardware and software development for qubit control systems"
+    - "Quantum circuit compilation and optimization algorithms"
+    - "Simulation and design of superconducting quantum chips"
+
+- key: undergrad
+  requirements:
+    - "物理、电子工程、计算机等相关专业在读本科生"
+    - "具备基本的数学和物理基础"
+    - "有学习热情和团队合作精神"
+  requirements_en:
+    - "Undergraduate students in Physics, Electrical Engineering, Computer Science, or related fields"
+    - "Basic foundation in mathematics and physics"
+    - "Enthusiasm to learn and team spirit"
+  topics:
+    - "量子计算基础实验"
+    - "量子软件工具开发"
+    - "文献调研与数据分析"
+  topics_en:
+    - "Fundamental quantum computing experiments"
+    - "Quantum software tool development"
+    - "Literature survey and data analysis"

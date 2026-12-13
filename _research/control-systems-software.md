@@ -1,9 +1,9 @@
 ---
 title: "测控系统与软件"
-title_en: "Control Systems &amp; Software"
+title_en: "Control Systems & Software"
 icon: "💻"
 category_id: "control-systems-software"
-image: "/assets/img/control-systems"
+image: "/assets/img/control-systems.jpg"
 ---
 
 测控系统与软件工具链是连接量子算法与量子硬件的桥梁。QCL 开发面向超导量子处理器的测控系统与配套软件平台，并与高性能计算（HPC）基础设施深度融合。

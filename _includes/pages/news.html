@@ -1,0 +1,11 @@
+{% include lang-context.html %}
+
+<div class="container">
+  <h1 class="page-title">{{ t.nav.news | escape }}</h1>
+
+  <div class="news-list">
+    {% for post in site.posts %}
+    {% include news-card.html level="h2" %}
+    {% endfor %}
+  </div>
+</div>

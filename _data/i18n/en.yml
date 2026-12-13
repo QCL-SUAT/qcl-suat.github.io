@@ -1,3 +1,8 @@
+# UI strings (English). The key set must match zh.yml exactly; scripts/check-site.py enforces it.
+site:
+  name: "QCL — Superconducting Quantum Computing Laboratory"
+  description: "Official website of the Superconducting Quantum Computing Laboratory (QCL) at Shenzhen University of Advanced Technology: research, publications, team, news, and openings."
+
 nav:
   home: "Home"
   research: "Research"
@@ -9,17 +14,20 @@ nav:
   lang_toggle: "中"
   lang_toggle_url: "/"
 
-research_sub:
-  superconducting-qubit: "Superconducting Quantum Devices"
-  quantum-control: "Quantum Control Schemes"
-  control-systems-software: "Control Systems &amp; Software"
-  quantum-foundations: "Quantum Foundations &amp; Applications"
+# Labels for screen readers
+a11y:
+  skip_to_content: "Skip to content"
+  primary_nav: "Primary navigation"
+  menu: "Menu"
+  to_light_theme: "Switch to the light theme"
+  to_dark_theme: "Switch to the dark theme"
+  switch_lang: "切换到中文"
 
 team_sub:
   faculty: "Faculty"
-  postdoc_ra: "Postdocs &amp; Research Assistants"
+  postdoc_ra: "Postdocs & Research Assistants"
   phd: "PhD Students"
-  master: "Master Students"
+  master: "Master's Students"
   undergrad: "Undergraduates"
   alumni: "Alumni"
 
@@ -34,42 +42,28 @@ section:
   latest_news: "Latest News"
   research: "Research"
   publications: "Publications"
-  team: "Team"
   funding: "Funding"
   pi_label: "PI"
+  pi_colon: ": "
   read_more: "Read more →"
   related_papers: "Publications"
   back_to_news: "← Back to News"
   back_to_research: "← Back to Research"
 
+# Section headings; each tier.key in _data/join.yml must have a matching key here
 join_page:
   title: "Join Us"
   subtitle: "We welcome students interested in quantum computing"
   postdoc: "Postdoctoral Researcher / Research Assistant Professor"
-  undergrad: "Undergraduate Interns"
-  master: "Master's Students"
   phd: "PhD Students"
+  master: "Master's Students"
+  undergrad: "Undergraduate Interns"
   background: "Requirements"
   open_topics: "Open Topics"
-  benefits: "Support"
   contact: "Contact"
-  apply_process: "How to Apply"
-
-resources_page:
-  title: "Lab Resources"
-  subtitle: "Please log in with your lab account"
-  username: "Username"
-  username_placeholder: "Enter username"
-  password: "Password"
-  password_placeholder: "Enter password"
-  login: "Log In"
-  error: "Invalid username or password."
-  note: "Lab members only"
 
 footer:
   copyright: "© 2026 QCL — Superconducting Quantum Computing Laboratory"
   university: "Shenzhen University of Advanced Technology"
   center: "Quantum Technology Research Center"
   cme: "Faculty of Computility Microelectronics"
-  page_views: "Page Views"
-  site_views: "Site Views"

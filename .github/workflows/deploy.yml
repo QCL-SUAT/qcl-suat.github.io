@@ -44,13 +44,18 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      - name: Run site quality gate
+        run: python3 scripts/check-site.py
+
       - name: Encrypt resources page
         env:
           CREDS: ${{ secrets.RESOURCES_CREDENTIAL }}
         run: |
-          printf '%s' "$CREDS" > /tmp/creds.txt
-          CRED_FILE=/tmp/creds.txt node scripts/encrypt-multi-user.js
-          rm -f /tmp/creds.txt
+          CRED_TMP="$(mktemp "${RUNNER_TEMP}/qcl-creds.XXXXXX")"
+          trap 'rm -f "$CRED_TMP"' EXIT
+          chmod 600 "$CRED_TMP"
+          printf '%s' "$CREDS" > "$CRED_TMP"
+          CRED_FILE="$CRED_TMP" node scripts/encrypt-multi-user.js
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

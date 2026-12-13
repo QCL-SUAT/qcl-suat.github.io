@@ -1,14 +1,14 @@
-{% assign t = site.data.i18n[page.lang] %}
+{% include lang-context.html %}
 
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <h1 class="hero-title">{{ t.hero.title }}</h1>
-    <p class="hero-subtitle">{{ t.hero.subtitle }}</p>
+    <h1 class="hero-title">{{ t.hero.title | escape }}</h1>
+    <p class="hero-subtitle">{{ t.hero.subtitle | escape }}</p>
     {% if t.hero.subtitle_en != "" %}
-    <p class="hero-subtitle-en">{{ t.hero.subtitle_en }}</p>
+    <p class="hero-subtitle-en">{{ t.hero.subtitle_en | escape }}</p>
     {% endif %}
-    <p class="hero-affiliation">{{ t.hero.affiliation }}</p>
+    <p class="hero-affiliation">{{ t.hero.affiliation | escape }}</p>
     <div class="hero-divider"></div>
     <p class="hero-desc">{{ t.hero.desc }}</p>
   </div>

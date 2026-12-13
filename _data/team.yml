@@ -5,7 +5,7 @@
   role_en: "Associate Professor / Distinguished Professor"
   photo: "/assets/img/team/pi.jpg"
   research: "量子控制与测控软件<br/>超导芯片设计与Q-EDA"
-  research_en: "Quantum Control &amp; Measurement Software<br/>Superconducting Chip Design &amp; Q-EDA"
+  research_en: "Quantum Control & Measurement Software<br/>Superconducting Chip Design & Q-EDA"
   email: "anshuoming@suat-sz.edu.cn"
 
 - name: "李登峰"
@@ -15,9 +15,9 @@
   role_en: "Distinguished Associate Professor"
   photo: "/assets/img/team/lidf.jpg"
   research: "超导芯片微纳加工<br/>新材料与工艺开发"
-  research_en: "Superconducting chip micro-nano fabrication<br/>Novel materials &amp; process development"
+  research_en: "Superconducting chip micro-nano fabrication<br/>Novel materials & process development"
   email: "lidengfeng@suat-sz.edu.cn"
-  scholar_url: "https://scholar.google.com/citations?hl=zh-CN&amp;user=jMDnhBUAAAAJ"
+  scholar_url: "https://scholar.google.com/citations?hl=zh-CN&user=jMDnhBUAAAAJ"
 
 - name: "胡晶晶"
   name_en: "Jingjing Hu"
@@ -26,7 +26,7 @@
   role_en: "Senior Research Scholar"
   photo: "/assets/img/team/hujj.jpg"
   research: "超导量子芯片工艺开发<br/>版图设计与倒装焊封装"
-  research_en: "Superconducting chip process development<br/>Layout design &amp; flip-chip packaging"
+  research_en: "Superconducting chip process development<br/>Layout design & flip-chip packaging"
   email: "hujingjing@suat-sz.edu.cn"
 
 - name: "欧阳鹏辉"
@@ -36,7 +36,7 @@
   role_en: "Research Assistant Professor"
   photo: "/assets/img/team/ouyangph.jpg"
   research: "量子芯片加工与表征<br/>微纳加工设备运维"
-  research_en: "Quantum chip fabrication &amp; characterization<br/>Micro-nano fabrication equipment operation &amp; maintenance"
+  research_en: "Quantum chip fabrication & characterization<br/>Micro-nano fabrication equipment operation & maintenance"
 
 - name: "吕昭斌"
   name_en: "Zhaobin Lyu"
@@ -45,7 +45,7 @@
   role_en: "Research Assistant"
   photo: "/assets/img/team/lvzb.jpg"
   research: "芯片设计与微纳加工"
-  research_en: "Chip Design &amp; Micro-Nano Fabrication"
+  research_en: "Chip Design & Micro-Nano Fabrication"
 
 - name: "吴桂基"
   name_en: "Guiji Wu"

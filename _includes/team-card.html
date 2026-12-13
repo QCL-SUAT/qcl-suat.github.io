@@ -1,18 +1,20 @@
-<{% if member.scholar_url and member.category == "faculty" %}a href="{{ member.scholar_url }}" target="_blank" rel="noopener noreferrer"{% else %}div{% endif %} class="team-card">
+{% if page.lang == "en" %}{% assign m_name = member.name_en %}{% assign m_role = member.role_en %}{% assign m_research = member.research_en %}{% assign m_bio = member.bio_en %}{% else %}{% assign m_name = member.name %}{% assign m_role = member.role %}{% assign m_research = member.research %}{% assign m_bio = member.bio %}{% endif %}
+{% assign res_lines = m_research | split: "<br/>" %}
+<{% if member.scholar_url and member.category == "faculty" %}a href="{{ member.scholar_url | escape }}" target="_blank" rel="noopener noreferrer"{% else %}div{% endif %} class="team-card">
   <div class="team-avatar">
     {% if member.photo != "" %}
-    <img src="{{ member.photo | relative_url }}" alt="{{ member.name }}" loading="lazy">
+    <img src="{{ member.photo | relative_url }}" alt="{{ m_name | escape }}" width="110" height="110" loading="lazy" decoding="async">
     {% else %}
-    👤
+    <span aria-hidden="true">👤</span>
     {% endif %}
   </div>
-  <div class="team-name">{% if page.lang == "en" %}{{ member.name_en }}{% else %}{{ member.name }}{% endif %}</div>
-  {% if member.role %}
-  <div class="team-role">{% if page.lang == "en" %}{{ member.role_en }}{% else %}{{ member.role }}{% endif %}</div>
+  <div class="team-name">{{ m_name | escape }}</div>
+  {% if m_role %}
+  <div class="team-role">{{ m_role | escape }}</div>
   {% endif %}
-  <div class="team-research">{% if page.lang == "en" %}{{ member.research_en }}{% else %}{{ member.research }}{% endif %}</div>
-  {% if member.bio %}
-  <div class="team-bio">{% if page.lang == "en" %}{{ member.bio_en }}{% else %}{{ member.bio }}{% endif %}</div>
+  <div class="team-research">{% for line in res_lines %}{% unless forloop.first %}<br>{% endunless %}{{ line | escape }}{% endfor %}</div>
+  {% if m_bio %}
+  <div class="team-bio">{{ m_bio | escape }}</div>
   {% endif %}
   {% if member.year %}
   <div class="team-year">{{ member.year }}</div>
