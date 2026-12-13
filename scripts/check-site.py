@@ -283,15 +283,12 @@ def main() -> int:
         if not (ROOT / "_posts" / f"{y}-{mo}-{d}-{slug}.md").is_file():
             issues.append(f"en/news permalink_zh target missing: {p.name} -> {pz}")
 
-    # News policy since 2026-10-06: no author lines in news posts (authors live in publications.yml)
+    # News policy: no author lines in news posts (authors live in publications.yml)
     author_line_pat = re.compile(r"^(?:作者为|Authors?:)", re.M)
     for p in posts:
-        m = re.match(r"(\d{4}-\d{2}-\d{2})-", p.name)
-        if not m or m.group(1) < "2026-10-06":
-            continue
         fm, body = load_front_matter_and_body(p)
         if author_line_pat.search(body) or author_line_pat.search(str(fm.get("body_en", ""))):
-            issues.append(f"news author line forbidden since 2026-10-06: {p.name}")
+            issues.append(f"news author line forbidden: {p.name}")
 
     # Funding policy: every funding.yml grant number must appear in a news post & its en mirror
     posts_all_text = "\n".join(p.read_text(encoding="utf-8") for p in posts)

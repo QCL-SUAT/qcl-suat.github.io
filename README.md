@@ -38,6 +38,7 @@
 ├── en/                      # 英文页面入口与英文新闻/研究详情镜像（.md）
 ├── scripts/
 │   ├── check-site.py        # 全站质检门禁（构建后运行，CI 同步拦截）
+│   ├── check_portability.py # 跨机可移植性门禁（扫描机器耦合路径，CI 同步拦截）
 │   ├── encrypt-multi-user.js      # 多用户加密构建脚本
 │   ├── encrypt-resources.sh       # 加密入口脚本
 │   ├── update-credentials.sh      # 一键更新凭据并部署
@@ -59,8 +60,8 @@
 ## 本地开发与质检
 
 ```bash
-# 安装依赖（首次；macOS Homebrew Ruby 需先加入 PATH）
-export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+# 安装依赖（首次；确保 Ruby 3.2+ 与 Bundler 在 PATH 中，macOS Homebrew 用户可执行下面这行）
+export PATH="$(brew --prefix ruby)/bin:$PATH"
 bundle install
 npm ci
 
@@ -68,9 +69,10 @@ npm ci
 bundle exec jekyll serve
 # 访问 http://localhost:4000
 
-# 构建 + 全站质检 + 加密资源页面（本地模拟 CI 部署）
+# 构建 + 全站质检 + 可移植性门禁 + 加密资源页面（本地模拟 CI 部署）
 bundle exec jekyll build
 python3 scripts/check-site.py
+python3 scripts/check_portability.py
 ./scripts/encrypt-resources.sh
 python3 -m http.server 4000 --directory _site
 ```
