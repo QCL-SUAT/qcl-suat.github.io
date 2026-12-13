@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Run portability gate
+        run: python3 scripts/check_portability.py
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -44,10 +47,8 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      - name: Run site and portability gates
-        run: |
-          python3 scripts/check-site.py
-          python3 scripts/check_portability.py
+      - name: Run site quality gate
+        run: python3 scripts/check-site.py
 
       - name: Encrypt resources page
         env:
